@@ -1,0 +1,27 @@
+name: Node.js CI
+
+# ВИМОГА: Запускати на push або pull_request
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Завантажує код вашого репозиторію на віртуальну машину
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ВИМОГА: Встановити Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ВИМОГА: Встановити залежності
+      - name: Install dependencies
+        run: npm install
+
+      # ВИМОГА: Запустити тести
+      - name: Run tests
+        run: npm test  
